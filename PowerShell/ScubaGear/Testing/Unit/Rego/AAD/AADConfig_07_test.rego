@@ -80,6 +80,32 @@ test_PrivilegedUsers_NullDisplayName_Correct if {
     ReportDetailString := "2 global admin(s) found:<br/>Test Name 1 (User1), User2"
     TestResult("MS.AAD.7.1v1", Output, ReportDetailString, true) == true
 }
+
+# A missing, empty or blank display name is shown as the object id alone
+test_PrivilegedUsers_MissingDisplayName_Correct if {
+    Users := json.patch(PrivilegedUsers, [{"op": "remove", "path": "User2/DisplayName"}])
+
+    Output := aad.tests with input.privileged_users as Users
+
+    ReportDetailString := "2 global admin(s) found:<br/>Test Name 1 (User1), User2"
+    TestResult("MS.AAD.7.1v1", Output, ReportDetailString, true) == true
+}
+
+test_PrivilegedUsers_EmptyDisplayName_Correct if {
+    Output := aad.tests with input.privileged_users as PrivilegedUsers
+                        with input.privileged_users.User2.DisplayName as ""
+
+    ReportDetailString := "2 global admin(s) found:<br/>Test Name 1 (User1), User2"
+    TestResult("MS.AAD.7.1v1", Output, ReportDetailString, true) == true
+}
+
+test_PrivilegedUsers_BlankDisplayName_Correct if {
+    Output := aad.tests with input.privileged_users as PrivilegedUsers
+                        with input.privileged_users.User2.DisplayName as "  "
+
+    ReportDetailString := "2 global admin(s) found:<br/>Test Name 1 (User1), User2"
+    TestResult("MS.AAD.7.1v1", Output, ReportDetailString, true) == true
+}
 #--
 
 #--
@@ -188,6 +214,18 @@ test_SecureScore_DuplicateDisplayName_Incorrect if {
     TestResult("MS.AAD.7.2v1", Output, ReportDetailStr, false) == true
 }
 
+# Two other privileged users with a null display name are counted separately, so the ratio is 1
+test_SecureScore_NullDisplayName_Correct if {
+    Output := aad.tests with input.privileged_users as PrivilegedUsers
+                        with input.privileged_users.User3 as {"DisplayName": null, "roles": ["User Administrator"]}
+                        with input.privileged_users.User4 as {"DisplayName": null, "roles": ["User Administrator"]}
+
+    ReportDetailStr := concat("", ["Requirement met: Least Privilege Score = 1 (should be 1 or less)",
+    "\nCalculated by 2 global admins / 2 privileged users without global admin role"])
+
+    TestResult("MS.AAD.7.2v1", Output, ReportDetailStr, true) == true
+}
+
 #--
 # Policy MS.AAD.7.3v1
 #--
@@ -230,6 +268,18 @@ test_OnPremisesImmutableId_DuplicateDisplayName_Incorrect if {
     Output := aad.tests with input.privileged_users as Users
 
     ReportDetailString := "2 admin(s) that are not cloud-only found:<br/>Test Name 1 (User1), Test Name 1 (User2)"
+    TestResult("MS.AAD.7.3v1", Output, ReportDetailString, false) == true
+}
+
+# A federated admin with a null display name is reported by object id
+test_OnPremisesImmutableId_NullDisplayName_Incorrect if {
+    Users := json.patch(PrivilegedUsers,
+                [{"op": "add", "path": "User1/OnPremisesImmutableId", "value": "HelloWorld"},
+                {"op": "add", "path": "User1/DisplayName", "value": null}])
+
+    Output := aad.tests with input.privileged_users as Users
+
+    ReportDetailString := "1 admin(s) that are not cloud-only found:<br/>User1"
     TestResult("MS.AAD.7.3v1", Output, ReportDetailString, false) == true
 }
 #--

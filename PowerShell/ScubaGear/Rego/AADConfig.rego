@@ -1521,12 +1521,12 @@ tests contains {
 
 # Display name plus the Entra object id. privileged_users is keyed by object
 # id, so two accounts that share a display name stay distinct in a set.
-# A null or missing display name is left out of the label. A null set member
+# A null, missing or blank display name is left out of the label. A null set member
 # cannot be printed, and that drops the whole policy result.
 PrivilegedUserLabel(Id, User) := $"{Name} ({Id})" if {
     Name := object.get(User, "DisplayName", "")
     is_string(Name)
-    Name != ""
+    trim_space(Name) != ""
 } else := Id
 
 # Save all users that have the Global Admin role

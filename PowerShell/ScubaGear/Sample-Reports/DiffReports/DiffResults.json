@@ -367,7 +367,7 @@
                                  "Classification":  "Unchanged",
                                  "CriticalityBefore":  "Shall",
                                  "CriticalityAfter":  "Shall",
-                                 "DetailsAfter":  "2 global admin(s) found: Jane Doe, John Public"
+                                 "DetailsAfter":  "2 global admin(s) found: Jane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d), John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)"
                              },
                              {
                                  "Control ID (Before)":  "MS.AAD.7.2v1",

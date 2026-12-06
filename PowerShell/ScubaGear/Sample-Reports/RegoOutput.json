@@ -504,8 +504,8 @@
     },
     {
         "ActualValue":  [
-                            "Jane Doe",
-                            "John Public"
+                            "Jane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d)",
+                            "John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)"
                         ],
         "Commandlet":  [
                            "Get-MgBetaSubscribedSku",
@@ -513,13 +513,13 @@
                        ],
         "Criticality":  "Shall",
         "PolicyId":  "MS.AAD.7.1v1",
-        "ReportDetails":  "2 global admin(s) found:\u003cbr/\u003eJane Doe, John Public",
+        "ReportDetails":  "2 global admin(s) found:\u003cbr/\u003eJane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d), John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)",
         "RequirementMet":  true
     },
     {
         "ActualValue":  [
-                            "Jane Doe",
-                            "John Public"
+                            "Jane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d)",
+                            "John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)"
                         ],
         "Commandlet":  [
                            "Get-MgBetaSubscribedSku",

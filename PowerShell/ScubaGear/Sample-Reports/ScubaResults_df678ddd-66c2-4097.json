@@ -580,13 +580,13 @@
                                          "Requirement":  "A minimum of two users and a maximum of eight users SHALL be provisioned with the Global Administrator role.<div class='policy-indicators'><a href='https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services' target='_blank' class='indicator indicator-bod' title='BOD 25-01 Requirement'>BOD 25-01 Requirement</a><a href='https://github.com/cisagov/ScubaGear/blob/v2.0.0/PowerShell/ScubaGear/baselines/aad.md#key-terminology' target='_blank' class='indicator indicator-automated' title='Automated Check'>Automated Check</a></div>",
                                          "Result":  "Pass",
                                          "Criticality":  "Shall",
-                                         "Details":  "2 global admin(s) found: Jane Doe, John Public",
+                                         "Details":  "2 global admin(s) found: Jane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d), John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)",
                                          "OmittedEvaluationResult":  "N/A",
                                          "OmittedEvaluationDetails":  "N/A",
                                          "IncorrectResult":  "N/A",
                                          "IncorrectResultDetails":  "N/A",
                                          "OriginalResult":  "Pass",
-                                         "OriginalDetails":  "2 global admin(s) found:<br/>Jane Doe, John Public",
+                                         "OriginalDetails":  "2 global admin(s) found:<br/>Jane Doe (b49c71b8-d1a0-4e36-8f6d-9e66fbb98f0d), John Public (66b4d5c2-71c9-4644-8728-74e3a8324d81)",
                                          "Comments":  [
 
                                                       ],
