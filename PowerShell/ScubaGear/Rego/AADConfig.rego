@@ -1519,9 +1519,19 @@ tests contains {
 # MS.AAD.7.1v1
 #--
 
+# Display name plus the Entra object id. privileged_users is keyed by object
+# id, so two accounts that share a display name stay distinct in a set.
+# A null or missing display name is left out of the label. A null set member
+# cannot be printed, and that drops the whole policy result.
+PrivilegedUserLabel(Id, User) := $"{Name} ({Id})" if {
+    Name := object.get(User, "DisplayName", "")
+    is_string(Name)
+    Name != ""
+} else := Id
+
 # Save all users that have the Global Admin role
-GlobalAdmins contains User.DisplayName if {
-    some User in input.privileged_users
+GlobalAdmins contains PrivilegedUserLabel(Id, User) if {
+    some Id, User in input.privileged_users
     "Global Administrator" in User.roles
 }
 
@@ -1548,8 +1558,8 @@ tests contains {
 #--
 
 # Save all users that don't have Global Admin role
-NotGlobalAdmins contains User.DisplayName if {
-    some User in input.privileged_users
+NotGlobalAdmins contains PrivilegedUserLabel(Id, User) if {
+    some Id, User in input.privileged_users
     not "Global Administrator" in User.roles
 }
 # Default case is where all privileged users are Global Admins, and avoids a divide-by-zero error
@@ -1593,8 +1603,8 @@ tests contains {
 
 # Save privileged users that do not have cloud
 # only accounts
-FederatedAdmins contains User.DisplayName if {
-    some User in input.privileged_users
+FederatedAdmins contains PrivilegedUserLabel(Id, User) if {
+    some Id, User in input.privileged_users
     not is_null(User.OnPremisesImmutableId)
 }
 
